@@ -7,7 +7,7 @@ on:
 env:
   PROJECT_ID: climate-intelligence-prod-12345
   REGION: us-central1
-  REPO: us-central1-docker.pkg.dev/climate-intelligence-prod-12345/climate-pipeline-repo
+  REPO: us-central1-docker.pkg.dev/climate-intelligence-prod/climate-pipeline-repo
 
 jobs:
   deploy:
