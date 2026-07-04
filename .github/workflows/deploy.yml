@@ -1,0 +1,54 @@
+name: Deploy to Cloud Run
+
+on:
+  push:
+    branches: [main]
+
+env:
+  PROJECT_ID: climate-intelligence-prod-12345
+  REGION: us-central1
+  REPO: us-central1-docker.pkg.dev/climate-intelligence-prod-12345/climate-pipeline-repo
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker ${{ env.REGION }}-docker.pkg.dev
+
+      - name: Build and push ingestion
+        run: |
+          gcloud builds submit --tag ${{ env.REPO }}/ingestion:${{ github.sha }} ./ingestion
+          gcloud run deploy climate-ingestion \
+            --image=${{ env.REPO }}/ingestion:${{ github.sha }} \
+            --region=${{ env.REGION }} --quiet
+
+      - name: Build and push processing
+        run: |
+          gcloud builds submit --tag ${{ env.REPO }}/processing:${{ github.sha }} ./processing
+          gcloud run deploy climate-processing \
+            --image=${{ env.REPO }}/processing:${{ github.sha }} \
+            --region=${{ env.REGION }} --quiet
+
+      - name: Build and push api
+        run: |
+          gcloud builds submit --tag ${{ env.REPO }}/api:${{ github.sha }} ./api
+          gcloud run deploy climate-api \
+            --image=${{ env.REPO }}/api:${{ github.sha }} \
+            --region=${{ env.REGION }} --quiet
+
+      - name: Build and push dashboard
+        run: |
+          gcloud builds submit --tag ${{ env.REPO }}/dashboard:${{ github.sha }} ./dashboard
+          gcloud run deploy climate-dashboard \
+            --image=${{ env.REPO }}/dashboard:${{ github.sha }} \
+            --region=${{ env.REGION }} --quiet
