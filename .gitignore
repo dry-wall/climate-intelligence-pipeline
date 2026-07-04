@@ -1,0 +1,23 @@
+# Virtual environments
+**/.venv/
+**/__pycache__/
+*.pyc
+
+# Secrets — never commit these
+.env
+**/.env
+credentials.json
+**/credentials.json
+github-actions-key.json
+
+# Data files
+ingestion/data/raw/*
+ingestion/data/processed/*
+
+# Django
+dashboard/db.sqlite3
+dashboard/staticfiles/
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
