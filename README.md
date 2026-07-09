@@ -16,7 +16,7 @@ Everything runs as four independently deployable services on Google Cloud Run, b
           └──────────┬───────┬───────┘
                      │       │
         reports run  │       │  archives raw file
-        status       │       │
+        status       │       │  
                      │       │                  ┌────────────────────────────────┐
                      │       └─────────────────▶│ GCS raw landing zone (archive) │
                      │       │                  └────────────────────────────────┘
@@ -31,14 +31,14 @@ Everything runs as four independently deployable services on Google Cloud Run, b
                      │                                          │
                      │                                          ▼
                      │                          ┌────────────────────────────────┐
-                     │    reports run status     │     processing (Cloud Run)     │
+                     │    reports run status    │     processing (Cloud Run)     │
                      │◀─────────────────────────┤                                │
                      │                          └───────────────┬────────────────┘
                      │                                          │
                      ▼                                          │ validated rows
-          ┌──────────────────────────┐                          │
-          │dashboard (Django + SQLite)│                          ▼
-          └──────────────────────────┘          ┌────────────────────────────────┐
+          ┌───────────────────────────┐                         │
+          │dashboard (Django + SQLite)│                         ▼
+          └───────────────────────────┘         ┌────────────────────────────────┐
                                                 │            BigQuery            │
                                                 └───────────────┬────────────────┘
                                                                 │
